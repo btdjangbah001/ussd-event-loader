@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: ussd-query-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ussd}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
+file:
+  inbound-path: ${FILE_INBOUND_PATH:/tmp/ussd/inbound}
+  processed-path: ${FILE_PROCESSED_PATH:/tmp/ussd/processed}
+  error-path: ${FILE_ERROR_PATH:/tmp/ussd/error}
+
+server:
+  port: ${SERVER_PORT:8081}
