@@ -1,5 +1,8 @@
 package com.assessment.ussd.loader.ussdeventloader.domain;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
@@ -18,6 +21,7 @@ public class CallDetailRecord {
     private Long internalId;
 
     @Column(name = "RECORD_DATE", nullable = false)
+    @NotNull
     private LocalDateTime recordDate;
 
     @Column(name = "L_SPC")
@@ -93,9 +97,13 @@ public class CallDetailRecord {
     private String imsi;
 
     @Column(name = "STATUS", length = 30, nullable = false)
+    @NotBlank
+    @Size(max = 30)
     private String status;
 
     @Column(name = "TYPE", length = 30, nullable = false)
+    @NotBlank
+    @Size(max = 30)
     private String type;
 
     @Column(name = "TSTAMP", nullable = true)
@@ -114,5 +122,7 @@ public class CallDetailRecord {
     private String ussdString;
 
     @Column(name = "ID", length = 150, nullable = false)
+    @NotBlank
+    @Size(max = 150)
     private String externalId;
 }
