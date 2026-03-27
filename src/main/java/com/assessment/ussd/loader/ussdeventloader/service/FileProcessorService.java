@@ -8,6 +8,7 @@ import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -29,7 +30,8 @@ import java.util.stream.Stream;
 @RequiredArgsConstructor
 public class FileProcessorService {
 
-    private static final int BATCH_SIZE = 50;
+    @Value("${spring.jpa.properties.hibernate.jdbc.batch_size}")
+    private int BATCH_SIZE;
     private static final int MAX_VALIDATION_DETAILS = 3;
 
     private final UssdParserService parserService;
@@ -183,7 +185,6 @@ public class FileProcessorService {
         template.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
         template.executeWithoutResult(status -> {
             recordRepository.saveAll(records);
-            // Flush so constraint violations are raised within this transaction scope.
             status.flush();
         });
     }
