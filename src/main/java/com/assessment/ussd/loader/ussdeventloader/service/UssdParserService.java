@@ -4,12 +4,21 @@ import com.assessment.ussd.loader.ussdeventloader.domain.CallDetailRecord;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
+import java.time.temporal.ChronoField;
 
 @Service
 public class UssdParserService {
 
-    private static final DateTimeFormatter LOG_DATE_FORMAT =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss,SSS");
+    private static final DateTimeFormatter LOG_DATE_FORMAT = new DateTimeFormatterBuilder()
+            .appendPattern("yyyy-MM-dd HH:mm:ss")
+            .appendOptional(new DateTimeFormatterBuilder()
+                    .appendFraction(ChronoField.MILLI_OF_SECOND, 3, 3, true)
+                    .toFormatter())
+            .appendOptional(new DateTimeFormatterBuilder()
+                    .appendPattern(",SSS")
+                    .toFormatter())
+            .toFormatter();
 
     public CallDetailRecord parseLine(String line) {
         if (line == null || line.trim().isEmpty()) return null;
@@ -40,8 +49,8 @@ public class UssdParserService {
                 .msisdn(fields[20])
                 .vlrNature(parseInteger(fields[21]))
                 .vlrPlan(parseInteger(fields[22]))
-                .vlrDigits(fields[23])
-                .imsi(fields[24])
+                .vlrDigits(fields[23].trim().isEmpty() ? null : fields[23].trim())
+                .imsi(fields[24].trim().isEmpty() ? null : fields[24].trim())
                 .status(fields[25])
                 .type(fields[26])
                 .tstamp(parseDateTime(fields[27]))

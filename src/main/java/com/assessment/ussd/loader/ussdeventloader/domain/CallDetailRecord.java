@@ -98,7 +98,7 @@ public class CallDetailRecord {
     @Column(name = "TYPE", length = 30, nullable = false)
     private String type;
 
-    @Column(name = "TSTAMP", nullable = false)
+    @Column(name = "TSTAMP", nullable = true)
     private LocalDateTime tstamp;
 
     @Column(name = "LOCAL_DIALOG_ID")
